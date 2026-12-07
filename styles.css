@@ -527,6 +527,17 @@ button.dl-card { font: inherit; color: inherit; text-align: left; background: no
 .case p { margin-top: 10px; font-size: 15px; color: var(--fg-2); }
 .sec-grid { margin-top: 0; }
 
+.uh { padding-top: 0; }
+.uh-card { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 28px 30px; border: 1px solid var(--line); background: linear-gradient(180deg, var(--ink-2), var(--ink)); transition: border-color .3s; }
+.uh-card:hover { border-color: rgba(243, 213, 143, .3); }
+.uh-card .label { margin-bottom: 14px; }
+.uh-copy { max-width: 640px; }
+.uh-copy h3 { font: 400 28px/1.1 var(--serif); }
+.uh-copy p:not(.label) { margin-top: 10px; font-size: 15px; color: var(--fg-2); }
+.uh-copy .uh-note { font: 400 12px/1.6 var(--mono); color: var(--fg-3); letter-spacing: .03em; }
+.uh-go { flex: none; }
+@media (max-width: 760px) { .uh-card { flex-direction: column; align-items: flex-start; gap: 20px; padding: 22px 18px; } }
+
 .book-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: start; }
 .book-copy > p:not(.label) { margin-top: 22px; font-size: 18px; color: var(--fg-2); }
 .book-copy .label { margin-bottom: 22px; }
