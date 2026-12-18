@@ -1,5 +1,10 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "date": "2026-12-19",
-  "notes": []
+  "notes": [
+    "Flows: chain local and cloud models on a canvas, with private links that decide what each step can see.",
+    "Now called Urgos Studio. Your settings, keys and models carry over.",
+    "Update notices: see when a new version is out (only if you allow update checks).",
+    "Claude Code steps run in an isolated folder with telemetry turned off."
+  ]
 }
