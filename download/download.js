@@ -33,7 +33,7 @@
 
       if (!body.available) {
         return show('VERIFIED', 'You\'re on the list<span class="fire">.</span>',
-          `Your email is confirmed. PanUrgos Studio for ${esc(body.platformName)} isn't released yet. If you asked to be told, we'll email you once when it ships.`,
+          `Your email is confirmed. Urgos Studio for ${esc(body.platformName)} isn't released yet. If you asked to be told, we'll email you once when it ships.`,
           '<a class="btn btn-ghost btn-lg" href="../">Back to PanUrgos</a>');
       }
       const url = `${CFG.api}/file/${encodeURIComponent(body.ticket)}`;
@@ -47,10 +47,10 @@
           ? '<br><br>First launch: macOS will say it can\'t verify the developer. Open <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b> once.'
           : '';
         return show('VERIFIED', 'Choose your download<span class="fire">.</span>',
-          `PanUrgos Studio ${esc(body.version)} for ${esc(body.platformName)}. Links work for 15 minutes.<br><br>${hints}${mac}`, buttons);
+          `Urgos Studio ${esc(body.version)} for ${esc(body.platformName)}. Links work for 15 minutes.<br><br>${hints}${mac}`, buttons);
       }
       show('VERIFIED', 'Your download is starting<span class="fire">.</span>',
-        `PanUrgos Studio ${esc(body.version)} for ${esc(body.platformName)} (<code>${esc(body.file)}</code>). If nothing happens, use the button below. It works for 15 minutes.`,
+        `Urgos Studio ${esc(body.version)} for ${esc(body.platformName)} (<code>${esc(body.file)}</code>). If nothing happens, use the button below. It works for 15 minutes.`,
         `<a class="btn btn-fire btn-lg" href="${esc(url)}">Download again</a><a class="btn btn-ghost btn-lg" href="../#studio">What's inside</a>`);
       setTimeout(() => { location.href = url; }, 600);
     })

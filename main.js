@@ -53,13 +53,25 @@
       setTimeout(begin, 500);
     } else { gate.classList.add('hidden'); begin(); }
   }
+  // After the switch: crosshairs, the glass mark and a count to 100%, then the site.
+  function load() {
+    const pct = $('#gate-pct');
+    gate.classList.add('loading');
+    const t0 = performance.now(), D = 1700;
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / D), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      if (pct) pct.textContent = String(Math.round(e * 100)).padStart(3, '0') + '%';
+      if (p < 1) requestAnimationFrame(step); else setTimeout(() => enter(true), 260);
+    };
+    requestAnimationFrame(step);
+  }
   if (gate && !store.get('pn-awake') && !reduced) {
     document.body.classList.add('locked');
     const sw = $('#gate-switch');
     sw.addEventListener('click', () => {
       if (sw.getAttribute('aria-checked') === 'true') return;
       sw.setAttribute('aria-checked', 'true');
-      setTimeout(() => enter(true), 450);
+      setTimeout(load, 420);
     });
     addEventListener('keydown', function k(e) { if (e.key === 'Escape') { removeEventListener('keydown', k); enter(false); } });
     setTimeout(() => sw.focus({ preventScroll: true }), 700);
@@ -77,108 +89,112 @@
 
   function startHero() {
     heroReveals.forEach((n) => n.classList.add('in'));
-    drawPhoenix();
     embers($('#embers'));
   }
 
-  // ------------------------------------------------------------------ phoenix (generated, drawn in fire)
-  function drawPhoenix() {
-    const svg = $('#phoenix'); const bird = $('#bird'); const ticks = $('#ticks');
-    if (!svg || bird.childElementCount) return;
-    const NS = 'http://www.w3.org/2000/svg';
-    const add = (parent, tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
-    const f = (n) => n.toFixed(1);
-
-    add(svg.querySelector('defs'), 'path', { id: 'glyph-orbit', d: 'M400 270 m-262 0 a262 262 0 1 1 524 0 a262 262 0 1 1 -524 0' });
-    const ringText = add(ticks.parentNode, 'text', { class: 'glyph-ring' });
-    const tp = add(ringText, 'textPath', { href: '#glyph-orbit' });
-    tp.textContent = Array.from({ length: 3 }, () => HIERO.join(' ')).join('  ·  ');
-    for (let i = 0; i < 72; i++) {
-      const a = i / 72 * Math.PI * 2; const r1 = 232; const r2 = i % 6 ? 238 : 248;
-      add(ticks, 'line', { class: 'tick', x1: f(400 + Math.cos(a) * r1), y1: f(270 + Math.sin(a) * r1), x2: f(400 + Math.cos(a) * r2), y2: f(270 + Math.sin(a) * r2) });
-    }
-
-    const cx = 400, sy = 262, parts = [];
-    // Wings: two fans of leaf-shaped feathers, raised.
-    const N = 15;
-    for (const side of [-1, 1]) {
-      for (let i = 0; i < N; i++) {
-        const t = i / (N - 1);
-        const ang = (-14 + t * 98) * Math.PI / 180;
-        const len = 120 + 230 * Math.sin(Math.PI * (t * .82 + .1));
-        const sx = cx + side * (14 + (1 - t) * 26), s0 = sy - t * 10;
-        const ex = sx + side * len * Math.cos(ang), ey = s0 - len * Math.sin(ang);
-        const mx = (sx + ex) / 2, my = (s0 + ey) / 2;
-        const px = side * Math.sin(ang), py = Math.cos(ang);
-        const c1x = mx + px * len * .2, c1y = my + py * len * .2;
-        const c2x = mx + px * len * .07, c2y = my + py * len * .07;
-        parts.push({ cls: 'feather stroke', d: `M${f(sx)} ${f(s0)} Q${f(c1x)} ${f(c1y)} ${f(ex)} ${f(ey)} Q${f(c2x)} ${f(c2y)} ${f(sx)} ${f(s0)}Z`, delay: .3 + (1 - t) * .9 + (side > 0 ? .05 : 0) });
-      }
-    }
-    // Tail: flames falling away in S-curves.
-    for (let j = -4; j <= 4; j++) {
-      const ex = cx + j * 34, ey = 560 + (4 - Math.abs(j)) * 10;
-      parts.push({ cls: 'stroke', d: `M${cx} 372 C${f(cx + j * 6)} 430 ${f(cx + j * 44)} 470 ${f(cx + j * 22)} 505 S${f(ex - j * 6)} 545 ${f(ex)} ${f(ey)}`, delay: 1.2 + Math.abs(j) * .08 });
-    }
-    // Body, head, crest.
-    parts.push({ cls: 'body stroke', d: `M${cx} 206 C${cx + 26} 252 ${cx + 22} 330 ${cx} 384 C${cx - 22} 330 ${cx - 26} 252 ${cx} 206Z`, delay: .1 });
-    parts.push({ cls: 'body stroke', d: `M${cx} 168 C${cx + 12} 178 ${cx + 11} 196 ${cx} 210 C${cx - 11} 196 ${cx - 12} 178 ${cx} 168Z`, delay: .05 });
-    for (const k of [-1, 0, 1]) parts.push({ cls: 'stroke', d: `M${cx} 170 Q${cx + k * 16} 140 ${cx + k * 34} ${k ? 118 : 104}`, delay: 1.6 });
-
-    for (const p of parts) {
-      const el = add(bird, 'path', { class: p.cls, d: p.d });
-      if (reduced) continue;
-      const L = el.getTotalLength();
-      el.style.strokeDasharray = `${L} ${L}`; el.style.strokeDashoffset = L;
-      el.style.transition = `stroke-dashoffset 2.2s cubic-bezier(.6,0,.2,1) ${p.delay}s, fill-opacity 2.4s ease ${p.delay + 1.2}s`;
-    }
-    add(bird, 'circle', { class: 'eye', cx, cy: 186, r: 2.2 });
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      $$('path', bird).forEach((p) => (p.style.strokeDashoffset = 0));
-      setTimeout(() => svg.classList.add('lit'), reduced ? 0 : 1600);
-    }));
+  // ------------------------------------------------------------------ glass mark on crosshairs, with rays
+  const SHIELD = 'M16 2 4 8v8c0 7 5.2 12.4 12 14 6.8-1.6 12-7 12-14V8L16 2z';
+  $$('[data-mark]').forEach((m, n) => {
+    m.innerHTML = `<svg viewBox="-6 -6 44 46" aria-hidden="true"><defs>
+      <linearGradient id="gl-${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#ffb07a" stop-opacity=".22"/></linearGradient></defs>
+      <path d="${SHIELD}" transform="translate(3.2 3.6)" fill="none" stroke="rgba(255,255,255,.22)" stroke-width=".5"/>
+      <path d="M16 2 19.2 5.6M4 8 7.2 11.6M28 8 31.2 11.6M16 30 19.2 33.6" stroke="rgba(255,255,255,.2)" stroke-width=".45"/>
+      <path d="${SHIELD}" fill="url(#gl-${n})" stroke="rgba(255,255,255,.7)" stroke-width=".6"/>
+      <path d="M16 9a7 7 0 1 0 0 14 5.2 5.2 0 0 1 0-14z" fill="rgba(255,255,255,.92)"/></svg>`;
+  });
+  const RAYS = [[-152, .62], [-118, .46], [-62, .7], [-34, .4], [24, .52], [58, .74], [124, .58], [150, .44]];
+  for (const svg of $$('[data-rays]')) {
+    svg.setAttribute('viewBox', '-500 -500 1000 1000');
+    svg.innerHTML = RAYS.map(([deg, len], i) => {
+      const a = deg * Math.PI / 180, r0 = 46, r1 = 46 + len * 420;
+      const x0 = Math.cos(a) * r0, y0 = Math.sin(a) * r0, x1 = Math.cos(a) * r1, y1 = Math.sin(a) * r1;
+      const hx = Math.cos(a + 2.7) * 7, hy = Math.sin(a + 2.7) * 7, kx = Math.cos(a - 2.7) * 7, ky = Math.sin(a - 2.7) * 7;
+      return `<g style="--i:${i}"><line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}"/><path d="M${(x1 + hx).toFixed(1)} ${(y1 + hy).toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}L${(x1 + kx).toFixed(1)} ${(y1 + ky).toFixed(1)}"/></g>`;
+    }).join('');
   }
+  // The hero mark drifts a little against the cursor.
+  const heroCross = $('.hero-cross');
+  if (heroCross && !reduced) addEventListener('pointermove', (e) => {
+    const dx = (e.clientX / innerWidth - .5), dy = (e.clientY / innerHeight - .5);
+    heroCross.style.setProperty('--px', (dx * -14).toFixed(1) + 'px'); heroCross.style.setProperty('--py', (dy * -10).toFixed(1) + 'px');
+  }, { passive: true });
 
-  // ------------------------------------------------------------------ embers rising
+  // ------------------------------------------------------------------ fluid strands (thousands of fine lines that flow and part around the cursor)
   function embers(canvas) {
-    if (!canvas || reduced) return;
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    let w = 0, h = 0, ps = [], raf = 0, visible = true;
+    const host = canvas.parentElement;
+    const B = 8; // brightness buckets: one stroke per bucket per frame
+    const COL = Array.from({ length: B }, (_, i) => {
+      const k = i / (B - 1);
+      const r = Math.round(110 + 145 * Math.min(1, k * 1.4)), g = Math.round(26 + 70 * k + 90 * Math.max(0, k - .6) * 2.5), b = Math.round(10 + 30 * k + 120 * Math.max(0, k - .7) * 3);
+      return `rgba(${r},${Math.min(225, g)},${Math.min(190, b)},${(.1 + .62 * k).toFixed(3)})`;
+    });
+    let w = 0, h = 0, xs = [], raf = 0, visible = true, last = 0;
+    const m = { x: -1e4, y: -1e4, tx: -1e4, ty: -1e4 };
+    host.addEventListener('pointermove', (e) => { const r = canvas.getBoundingClientRect(); m.tx = e.clientX - r.left; m.ty = e.clientY - r.top; if (m.x < -1e3) { m.x = m.tx; m.y = m.ty; } }, { passive: true });
+    host.addEventListener('pointerleave', () => { m.tx = m.ty = -1e4; });
+    function frame(now) {
+      const T = now * .001;
+      if (m.tx < -1e3) { m.x = m.y = -1e4; } else { m.x += (m.tx - m.x) * .08; m.y += (m.ty - m.y) * .08; }
+      const paths = Array.from({ length: B }, () => new Path2D());
+      const R = Math.min(260, w * .22), R2 = R * R, STEP = 12;
+      ctx.clearRect(0, 0, w, h);
+      for (const s of xs) {
+        let px = 0, py = 0, first = true;
+        for (let y = -STEP; y <= h + STEP; y += STEP) {
+          const u = s.x / w, v = y / h;
+          const hg = Math.sin(s.x * .0042 + T * .32 + Math.sin(y * .0032 - T * .22) * 2.3) * .62 + Math.sin(y * .0088 + s.x * .0019 - T * .46) * .38;
+          let x = s.x + hg * 36 + Math.sin(y * .018 + s.ph + T * .8) * 1.6;
+          const ridge = v - (.92 - u * .62) - Math.sin(u * 5.5 + T * .28) * .07;
+          let b = .1 + .95 * Math.exp(-ridge * ridge * 16) * s.j * (.55 + .45 * (hg * .5 + .5)) + .22 * (hg * .5 + .5) * (.3 + v * .7) + (ridge > 0 ? .22 * Math.min(1, ridge * 2.5) : 0);
+          const dx = x - m.x, dy = y - m.y, d2 = dx * dx + dy * dy;
+          if (d2 < R2) { const f = 1 - d2 / R2, d = Math.sqrt(d2) + 1; x += dx / d * f * f * 46; b += f * f * .3; }
+          if (!first) {
+            const k = Math.max(0, Math.min(B - 1, (b * B) | 0));
+            paths[k].moveTo(px, py); paths[k].lineTo(x, y);
+          }
+          first = false; px = x; py = y;
+        }
+      }
+      ctx.lineWidth = .7;
+      for (let k = 0; k < B; k++) { ctx.strokeStyle = COL[k]; ctx.stroke(paths[k]); }
+    }
     const size = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
       w = canvas.clientWidth; h = canvas.clientHeight;
       canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(140, w / 9));
-      ps = Array.from({ length: n }, () => spawn(true));
+      const gap = w < 760 ? 5 : 3.4;
+      xs = Array.from({ length: Math.ceil((w + 120) / gap) }, (_, i) => ({ x: -60 + i * gap + Math.random() * gap * .8, ph: Math.random() * 6.28, j: .85 + Math.random() * .3 }));
+      frame(reduced ? 9000 : performance.now());
     };
-    const spawn = (anywhere) => ({
-      x: w / 2 + (Math.random() - .5) * w * (Math.random() < .6 ? .5 : 1.1), y: anywhere ? rand(0, h) : h + 10,
-      vy: rand(.25, 1.1), sway: rand(.002, .01), ph: rand(0, 6.28), r: rand(.6, 2.2), life: rand(.4, 1),
-      hue: Math.random() < .08 ? 'cream' : Math.random() < .5 ? 'gold' : 'ember'
-    });
-    const col = { cream: '255,236,200', gold: '246,206,130', ember: '255,110,50' };
+    const loop = (now) => {
+      if (!visible || document.hidden) { raf = 0; return; }
+      raf = requestAnimationFrame(loop);
+      if (now - last < 30) return; // ~33 fps is plenty for slow fluid motion
+      last = now; frame(now);
+    };
     size(); addEventListener('resize', size);
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(draw); }).observe(canvas);
-    function draw(t) {
-      if (!visible) { raf = 0; return; }
-      raf = requestAnimationFrame(draw);
-      ctx.clearRect(0, 0, w, h);
-      ctx.globalCompositeOperation = 'lighter';
-      for (const p of ps) {
-        p.y -= p.vy; p.x += Math.sin(t * p.sway * .1 + p.ph) * .35;
-        const fade = Math.min(1, p.y / h * 1.6) * p.life;
-        if (p.y < -10 || fade <= 0.01) { Object.assign(p, spawn(false)); continue; }
-        const flick = .65 + .35 * Math.sin(t * .01 + p.ph * 7);
-        const a = fade * flick;
-        ctx.fillStyle = `rgba(${col[p.hue]},${a})`;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
-        ctx.fillStyle = `rgba(${col[p.hue]},${a * .12})`;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 5, 0, 6.283); ctx.fill();
-      }
-      ctx.globalCompositeOperation = 'source-over';
-    }
-    raf = requestAnimationFrame(draw);
+    if (reduced) return;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(canvas);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !raf) raf = requestAnimationFrame(loop); });
+    raf = requestAnimationFrame(loop);
   }
+
+  // ------------------------------------------------------------------ numbered rows light up at the centre of the screen
+  const rows = $$('.rows .row');
+  if (rows.length && 'IntersectionObserver' in window && !reduced) {
+    const rio = new IntersectionObserver((es) => { for (const e of es) e.target.classList.toggle('on', e.isIntersecting); }, { rootMargin: '-38% 0px -38% 0px' });
+    rows.forEach((r) => rio.observe(r));
+  } else rows.forEach((r) => r.classList.add('on'));
+
+  // ------------------------------------------------------------------ glass cards: a soft light follows the cursor
+  addEventListener('pointermove', (e) => {
+    const g = e.target.closest?.('.glass, .frame');
+    if (!g) return;
+    const r = g.getBoundingClientRect();
+    g.style.setProperty('--mx', (e.clientX - r.left) + 'px'); g.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
 
   // ------------------------------------------------------------------ manifesto: words light up with scroll
   const scrub = $('[data-scrub]');
