@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jobs and Fund raising Automation · PanUrgos</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--bg:#f6f6f4;--surface-1:#ffffff;--line:#e4e4e0;--text-primary:#191919;--text-secondary:#666666;--series-1:#257de0;--track:#ececea;
+--good:#0aac23;--warning:#fbb315;--critical:#d93a2f;--chip:#f0f0ee}
+@media (prefers-color-scheme:dark){:root{--bg:#111111;--surface-1:#191919;--line:#2c2c2c;--text-primary:#efefef;--text-secondary:#9c9c9c;--series-1:#338ced;--track:#262626;--chip:#242424}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text-primary);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;align-items:baseline;gap:16px;padding:18px 24px 6px}h1{font-size:20px;margin:0}.sub{color:var(--text-secondary);font-size:13px}
+nav{display:flex;gap:4px;padding:8px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;flex-wrap:wrap}
+nav button{border:0;background:none;color:var(--text-secondary);padding:7px 12px;border-radius:8px;cursor:pointer;font:inherit}
+nav button.on{background:var(--surface-1);color:var(--text-primary);box-shadow:0 0 0 1px var(--line)}
+nav .n{font-size:11px;margin-left:5px;color:var(--text-secondary)}
+main{padding:18px 24px 60px;max-width:1400px}section{display:none}section.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .v{font-size:26px;font-weight:650;font-variant-numeric:tabular-nums}.kpi .l{color:var(--text-secondary);font-size:12.5px}
+h2{font-size:15px;margin:22px 0 10px}.two{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+.frow{display:grid;grid-template-columns:96px 1fr 44px;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+.ftrack{height:14px;background:var(--track);border-radius:4px;position:relative}.fbar{height:14px;background:var(--series-1);border-radius:4px;min-width:2px}
+#playbook .frow{grid-template-columns:150px 1fr 40px}
+.fnum{text-align:right;font-variant-numeric:tabular-nums}.prog{height:12px;background:var(--track);border-radius:4px;overflow:hidden;margin:8px 0}
+.prog div{height:100%;background:var(--series-1);border-radius:4px}
+table{width:100%;border-collapse:collapse;background:var(--surface-1);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}th{color:var(--text-secondary);font-weight:550;cursor:pointer;white-space:nowrap;background:var(--surface-1)}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--chip)}
+.chip{display:inline-block;padding:1px 8px;border-radius:10px;background:var(--chip);font-size:12px;color:var(--text-secondary);white-space:nowrap}
+.tools{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap;align-items:center}
+input,select,textarea{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+textarea{width:100%;min-height:92px;resize:vertical}
+.btn{font:inherit;border:1px solid var(--line);background:var(--surface-1);color:var(--text-primary);border-radius:8px;padding:5px 11px;cursor:pointer}
+.btn.p{background:var(--series-1);border-color:var(--series-1);color:#fff}.btn:hover{filter:brightness(.96)}
+.q{margin-bottom:12px}.qh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.muted{color:var(--text-secondary)}.warn{color:var(--critical);font-size:12.5px}.ok{color:var(--good)}
+.banner{background:var(--surface-1);border:1px solid var(--warning);border-left:4px solid var(--warning);padding:10px 14px;border-radius:8px;margin-bottom:14px}
+#drawer{position:fixed;top:0;right:0;width:min(560px,100vw);height:100vh;background:var(--surface-1);border-left:1px solid var(--line);overflow:auto;padding:20px;display:none;z-index:20;box-shadow:-6px 0 24px #0003}
+#drawer.on{display:block}a{color:var(--series-1)}.small{font-size:12.5px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--text-primary);color:var(--surface-1);padding:8px 14px;border-radius:8px;display:none;z-index:30}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.howto ol{margin:6px 0 0;padding-left:20px}.howto li{margin:4px 0}.howto h3{font-size:14px;margin:14px 0 4px}
+.tt{position:fixed;pointer-events:none;background:var(--text-primary);color:var(--surface-1);padding:5px 8px;border-radius:6px;font-size:12px;display:none;z-index:40}
+
+/* panurgos.com palette: void black, ember gold, threshold blue */
+:root{--bg:#050506;--surface-1:#0e0e12;--line:rgba(255,255,255,.09);--text-primary:#ece6da;--text-secondary:#a7a197;--series-1:#3b9bff;--track:#15151b;
+--good:#7ee2a8;--warning:#f3d58f;--critical:#ff4a3d;--chip:#15151b;color-scheme:dark}
+body{font-family:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+h1{font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:500;font-size:22px}
+h1 .brand{background:linear-gradient(100deg,#f6dc9a 0%,#ffad5c 40%,#ff6a2b 70%,#e2362b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn.p{color:#050506}
+#lock{position:fixed;inset:0;background:#050506;display:grid;place-items:center;z-index:100}
+#lock form{width:min(380px,90vw);text-align:center}
+#lock .mark{font-family:"Palatino Linotype",Palatino,Georgia,serif;font-size:30px;margin:0 0 4px}
+#lock .mark span{background:linear-gradient(100deg,#f6dc9a 0%,#ffad5c 40%,#ff6a2b 70%,#e2362b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#lock p{color:#a7a197;font-size:13.5px;margin:0 0 22px}
+#lock input{width:100%;padding:11px 13px;font-size:15px;background:#0e0e12;border:1px solid rgba(255,255,255,.13);border-radius:6px;color:#ece6da}
+#lock input:focus{outline:2px solid #3b9bff;outline-offset:1px}
+#lock button{margin-top:12px;width:100%;padding:10px;border:0;border-radius:6px;background:#f3d58f;color:#050506;font-weight:600;cursor:pointer}
+#lock button:disabled{opacity:.6;cursor:wait}
+#lockmsg{min-height:20px;margin-top:10px;font-size:13px;color:#ff4a3d}
+#lock .fine{margin-top:26px;font-size:12px;color:#6c675f}
+body.locked header,body.locked nav,body.locked main{display:none}
+</style></head><body class="locked">
+<header><h1 id="title"></h1><span class="sub" id="gen"></span></header>
+<nav id="nav"></nav>
+<main>
+<section id="overview"></section><section id="today"></section><section id="investors"></section><section id="replies"></section>
+<section id="deck"></section><section id="round"></section><section id="grants"></section><section id="playbook"></section><section id="apps"></section><section id="jobs"></section>
+</main>
+<div id="drawer"></div><div id="toast"></div><div class="tt" id="tt"></div>
+<div id="lock"><form id="lockform" autocomplete="off">
+<div class="mark"><span>PanUrgos</span></div>
+<p>Jobs and Fund raising Automation · Urgos Holdings</p>
+<label for="pw" class="sr">Password</label>
+<input id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
+<button id="unlockbtn" type="submit">Unlock</button>
+<div id="lockmsg" role="status" aria-live="polite"></div>
+<div class="fine">Encrypted with AES-256. Decrypted only in this browser; locks again after 30 minutes idle.</div>
+</form></div>
+<script src="unlock.js"></script></body></html>
