@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Operations dashboard · PanUrgos</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' blob:; connect-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style>
 :root{--bg:#f6f6f4;--surface-1:#ffffff;--line:#e4e4e0;--text-primary:#191919;--text-secondary:#666666;--series-1:#257de0;--track:#ececea;
@@ -63,13 +63,6 @@ h1 .brand{background:linear-gradient(100deg,#f6dc9a 0%,#ffad5c 40%,#ff6a2b 70%,#
 #lock .fine{margin-top:26px;font-size:12px;color:#6c675f}
 body.locked header,body.locked nav,body.locked main{display:none}
 </style></head><body class="locked">
-<header><h1 id="title"></h1><span class="sub" id="gen"></span></header>
-<nav id="nav"></nav>
-<main>
-<section id="overview"></section><section id="today"></section><section id="investors"></section><section id="replies"></section>
-<section id="deck"></section><section id="round"></section><section id="grants"></section><section id="playbook"></section><section id="apps"></section><section id="jobs"></section>
-</main>
-<div id="drawer"></div><div id="toast"></div><div class="tt" id="tt"></div>
 <div id="lock"><form id="lockform" autocomplete="off">
 <div class="mark"><span>PanUrgos</span></div>
 <p>Operations dashboard · Urgos Holdings</p>

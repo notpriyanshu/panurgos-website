@@ -19,7 +19,10 @@
       $('#pw').value = '';
       document.body.classList.remove('locked');
       $('#lock').remove();
-      const s = document.createElement('script'); s.src = 'app.js?v=' + encodeURIComponent(window.__D.generated); document.body.appendChild(s);
+      // the layout and the code are encrypted with the data, so nothing readable is public
+      const code = window.__D.__code; document.body.insertAdjacentHTML('afterbegin', window.__D.__shell);
+      delete window.__D.__code; delete window.__D.__shell;
+      const s = document.createElement('script'); s.src = URL.createObjectURL(new Blob([code], {type: 'text/javascript'})); document.body.appendChild(s);
       let idle; const relock = () => { clearTimeout(idle); idle = setTimeout(() => location.reload(), 30 * 60 * 1000); };
       ['click', 'keydown', 'scroll'].forEach(ev => addEventListener(ev, relock, {passive: true})); relock();
     } catch (err) {
