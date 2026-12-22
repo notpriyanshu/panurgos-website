@@ -530,6 +530,7 @@ button.dl-card { font: inherit; color: inherit; text-align: left; background: no
 .uh { padding-top: 0; }
 .uh-card { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 28px 30px; border: 1px solid var(--line); background: linear-gradient(180deg, var(--ink-2), var(--ink)); transition: border-color .3s; }
 .uh-card:hover { border-color: rgba(243, 213, 143, .3); }
+.uh-card + .uh-card { margin-top: 16px; }
 .uh-card .label { margin-bottom: 14px; }
 .uh-copy { max-width: 640px; }
 .uh-copy h3 { font: 400 28px/1.1 var(--serif); }

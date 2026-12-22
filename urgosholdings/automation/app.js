@@ -127,22 +127,7 @@ $("#grants").innerHTML=`<p class="muted small">Non-dilutive money and programmes
  ["status","Status",r=>`<select data-g="${esc(r.key)}">${["new","applying","applied","won","rejected","not relevant"].map(s=>`<option ${s===r.status?"selected":""}>${s}</option>`).join("")}</select>`]],"No programmes yet.");
 $("#grants").addEventListener("change",async e=>{const s=e.target.closest("select[data-g]");if(s&&await api("/api/grant",{key:s.dataset.g,status:s.value},`(grant status: run the app with python inv.py app)`))toast("Saved")});
 
-const HOWTO=`<div class="card howto"><h2 style="margin-top:0">How we proceed</h2>
-<div class="two"><div><h3>Fundraising (the main goal)</h3><ol>
-<li><b>Now to 3 Jan: prepare.</b> Fill the gaps in <code>config/startup.json</code> (earned secret, competitors, bottom-up market, pilot pricing, runway, SAFE or iSAFE). Add a team slide and the real contact email to the deck. Fill the data room.</li>
-<li><b>Build relationships first.</b> LinkedIn connection notes with no pitch to tier 2 and 3 investors, about 15 a day. Send intro sheets to IIT Roorkee contacts (<code>inv.py intro-sheets</code>).</li>
-<li><b>January weeks 1 and 2: warm-up meetings</b> with tiers 2 and 3. Log each with <code>inv.py met</code>; the thank-you goes the same day.</li>
-<li><b>January week 3: tier 1</b> meetings packed into 3 to 5 days, with a real decision date. Never invent interest.</li>
-<li><b>Every pass</b>: send the drafted reply, read <code>inv.py nos</code>, change one thing in the pitch.</li>
-</ol></div><div><h3>Jobs (alongside)</h3><ol>
-<li>Add numbers to your facts and your LinkedIn and GitHub links (readiness says "fix first").</li>
-<li><code>python run.py all</code> then <code>python jobs.py sync</code> for new roles; apply to tiers 2 and 3 first.</li>
-<li>Ask for a referral before applying wherever a path exists; follow up on day 3, 7 and 14.</li>
-<li>Thank-you the same day after every interview; log rejections with <code>jobs.py reject</code>.</li>
-</ol>
-<h3>Rhythm</h3><ol><li><b>Daily, 15 minutes:</b> Today tab, send, press Sent, paste replies.</li>
-<li><b>Mondays:</b> <code>inv.py plan</code> and <code>jobs.py plan</code>, fix the bottleneck, then <code>inv.py publish</code> to refresh this page.</li>
-<li><b>Monthly:</b> investor update to everyone engaged or "not yet"; note to mentors and referrers.</li></ol></div></div></div>`;
+const HOWTO="";
 /* ---------- playbook */
 (function(){const P=D.playbook;
  function side(title,ready,plan,cmd,files){
