@@ -788,18 +788,25 @@ button.dl-card.glass.mine { background: linear-gradient(180deg, rgba(255, 120, 6
 html { -webkit-tap-highlight-color: transparent; }
 .m-tabs { display: none; }
 @media (max-width: 1080px) {
-  .m-tabs { display: flex; gap: 8px; padding-bottom: 10px; }
-  .m-tabs a { flex: 1; display: flex; align-items: center; justify-content: center; height: 42px; border: 1px solid rgba(255, 230, 210, .14); background: rgba(255, 240, 228, .04); font: 500 15px/1 var(--sans); color: var(--fg-2); transition: color .2s, border-color .2s, background .2s; }
-  .m-tabs a:hover, .m-tabs a:focus-visible { color: var(--fg); border-color: rgba(255, 230, 210, .3); }
-  .m-tabs a[aria-current="page"] { color: var(--fg); border-color: rgba(255, 138, 61, .55); background: rgba(255, 106, 43, .1); }
-  html { scroll-padding-top: 124px; }
+  .m-tabs { display: flex; flex: 0 0 auto; }
+  .m-tabs:last-child { margin-left: auto; }
+  .m-tabs a { display: flex; align-items: center; height: 38px; padding: 0 14px; border: 1px solid rgba(255, 230, 210, .16); background: rgba(255, 240, 228, .04); font: 500 14px/1 var(--sans); color: var(--fg-2); white-space: nowrap; transition: color .2s, border-color .2s, background .2s; }
+  .m-tabs a + a { border-left: 0; }
+  .m-tabs a:hover, .m-tabs a:focus-visible { color: var(--fg); background: rgba(255, 240, 228, .08); }
+  .m-tabs a[aria-current="page"] { color: var(--fg); background: rgba(255, 106, 43, .14); box-shadow: inset 0 0 0 1px rgba(255, 138, 61, .55); }
 }
 @media (max-width: 760px) {
-  .nav-in { height: 58px; gap: 16px; }
-  .nav-cta .ulink { margin-left: 0; padding: 12px 0 12px 12px; }
-  .foot-links a { display: inline-block; padding: 12px 0; }
+  .nav-in { height: 60px; gap: 12px; }
   .nav-in .brand { padding: 10px 0; }
+  .nav-in .brand span { display: none; }
+  .nav-cta .ulink { margin-left: 0; padding: 12px 0 12px 4px; font-size: 14px; white-space: nowrap; }
+  .m-tabs a { height: 40px; padding: 0 12px; }
+  .foot-links a { display: inline-block; padding: 12px 0; }
   .cta-row .ulink { padding: 12px 0; }
   .foot-note a { display: inline-block; padding: 12px 4px; margin: -12px -4px; }
   .faq summary { min-height: 44px; }
+}
+@media (max-width: 370px) {
+  .m-tabs a { padding: 0 9px; font-size: 13px; }
+  .nav-cta .ulink::after { display: none; }
 }
