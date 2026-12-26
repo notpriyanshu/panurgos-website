@@ -788,8 +788,8 @@ button.dl-card.glass.mine { background: linear-gradient(180deg, rgba(255, 120, 6
 html { -webkit-tap-highlight-color: transparent; }
 .m-tabs { display: none; }
 @media (max-width: 1080px) {
-  .m-tabs { display: flex; flex: 0 0 auto; }
-  .m-tabs:last-child { margin-left: auto; }
+  .m-tabs { display: flex; flex: 0 0 auto; margin-left: auto; }
+  .nav-cta { display: none; }
   .m-tabs a { display: flex; align-items: center; height: 38px; padding: 0 14px; border: 1px solid rgba(255, 230, 210, .16); background: rgba(255, 240, 228, .04); font: 500 14px/1 var(--sans); color: var(--fg-2); white-space: nowrap; transition: color .2s, border-color .2s, background .2s; }
   .m-tabs a + a { border-left: 0; }
   .m-tabs a:hover, .m-tabs a:focus-visible { color: var(--fg); background: rgba(255, 240, 228, .08); }
